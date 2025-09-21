@@ -21,26 +21,31 @@ const Hero = () => {
   };
 
   return (
-    <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 via-white to-gray-50 px-4">
+    <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 via-white to-gray-50 px-4 pt-20">
       <div className="container mx-auto max-w-6xl">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Profile Image */}
           <div className="flex justify-center lg:justify-start order-1 lg:order-1">
             <div className="relative group">
-              {/* Subtle background glow */}
-              <div className="absolute -inset-8 bg-emerald-500/5 rounded-full blur-2xl group-hover:blur-3xl transition-all duration-700"></div>
+              {/* Glow effect background */}
+              <div className="absolute -inset-12 bg-gradient-to-r from-emerald-500/10 via-emerald-500/5 to-emerald-500/10 rounded-full blur-3xl group-hover:blur-[60px] transition-all duration-700 opacity-60"></div>
               
-              {/* Clean glass frame */}
-              <div className="relative backdrop-blur-sm bg-white/40 p-8 rounded-full border border-gray-200/60 shadow-2xl hover:shadow-3xl transition-all duration-500">
-                <img
-                  src={hero.profileImage}
-                  alt="Kiran Khatodiya"
-                  className="w-80 h-80 rounded-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                />
+              {/* Glass morphism container */}
+              <div className="relative backdrop-blur-xl bg-white/30 border border-white/40 shadow-2xl hover:shadow-3xl transition-all duration-500 rounded-full p-6 hover:bg-white/40">
+                {/* Inner shadow ring */}
+                <div className="relative rounded-full overflow-hidden ring-4 ring-white/50 ring-offset-4 ring-offset-transparent">
+                  <img
+                    src={hero.profileImage}
+                    alt="Kiran Khatodiya"
+                    className="w-80 h-80 rounded-full object-cover transition-all duration-500 group-hover:scale-105"
+                  />
+                  {/* Glass overlay effect */}
+                  <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-white/20 rounded-full"></div>
+                </div>
               </div>
               
-              {/* Subtle ring accent */}
-              <div className="absolute inset-0 rounded-full border-2 border-emerald-500/10 group-hover:border-emerald-500/20 transition-all duration-500"></div>
+              {/* Accent border */}
+              <div className="absolute inset-0 rounded-full border border-emerald-500/20 group-hover:border-emerald-500/30 transition-all duration-500 pointer-events-none"></div>
             </div>
           </div>
 
