@@ -1,16 +1,47 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button } from './ui/button';
 import { ArrowRight, Download } from 'lucide-react';
-import portfolioData from '../data/mock';
+import portfolioAPI from '../services/api';
 
 const Hero = () => {
-  const { hero } = portfolioData;
+  const [heroData, setHeroData] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  const handleDownloadResume = () => {
-    // This will be implemented with actual resume link
-    console.log('Download resume clicked');
-    // For now, just show an alert
-    alert('Resume download functionality will be implemented with backend integration');
+  useEffect(() => {
+    const fetchPortfolioData = async () => {
+      try {
+        const data = await portfolioAPI.getPortfolio();
+        setHeroData(data.hero);
+      } catch (error) {
+        console.error('Error fetching hero data:', error);
+        // Fallback to default data
+        setHeroData({
+          name: "Kiran Khatodiya",
+          title: "Software Engineer — .NET Core & C#",
+          subtitle: "I build high-performance APIs and database systems that scale.",
+          profileImage: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBzb2Z0d2FyZSUyMGVuZ2luZWVyJTIwaGVhZHNob3R8ZW58MHx8fHwxNzU4NDE5MTcxfDA&ixlib=rb-4.1.0&q=85"
+        });
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPortfolioData();
+  }, []);
+
+  const handleDownloadResume = async () => {
+    try {
+      const resumeData = await portfolioAPI.getResumeDownload();
+      if (resumeData.resume_url) {
+        // Open the resume URL in a new tab
+        window.open(resumeData.resume_url, '_blank');
+      } else {
+        alert('Resume download functionality will be implemented with backend integration');
+      }
+    } catch (error) {
+      console.error('Error downloading resume:', error);
+      alert('Resume download functionality will be implemented with backend integration');
+    }
   };
 
   const scrollToSection = (sectionId) => {
@@ -19,6 +50,27 @@ const Hero = () => {
       element.scrollIntoView({ behavior: 'smooth' });
     }
   };
+
+  if (loading) {
+    return (
+      <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 via-white to-gray-50 px-4 pt-16 md:pt-20">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-600 mx-auto"></div>
+          <p className="mt-4 text-gray-600">Loading portfolio...</p>
+        </div>
+      </section>
+    );
+  }
+
+  if (!heroData) {
+    return (
+      <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 via-white to-gray-50 px-4 pt-16 md:pt-20">
+        <div className="text-center">
+          <p className="text-red-600">Error loading portfolio data</p>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 via-white to-gray-50 px-4 pt-16 md:pt-20">
