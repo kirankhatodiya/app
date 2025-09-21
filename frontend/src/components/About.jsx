@@ -39,7 +39,7 @@ const About = () => {
                     <div className="text-sm text-gray-500 font-medium">Performance Improvement</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-3xl font-bold text-emerald-600 mb-2">2+</div>
+                    <div className="text-3xl font-bold text-emerald-600 mb-2">1+</div>
                     <div className="text-sm text-gray-500 font-medium">Years Experience</div>
                   </div>
                 </div>
