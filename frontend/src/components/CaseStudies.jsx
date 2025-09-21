@@ -11,7 +11,7 @@ const CaseStudies = () => {
   const [selectedProject, setSelectedProject] = useState(null);
 
   const ProjectCard = ({ project }) => (
-    <Card className="group hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 backdrop-blur-sm bg-white/70 border-0 overflow-hidden">
+    <Card className="group hover:shadow-xl transition-all duration-500 hover:-translate-y-2 bg-white border-gray-100 overflow-hidden">
       <div className="relative">
         <img
           src={project.image}
@@ -22,8 +22,7 @@ const CaseStudies = () => {
         <div className="absolute bottom-4 left-4 right-4 transform translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
           <Button
             onClick={() => setSelectedProject(project)}
-            variant="secondary"
-            className="w-full bg-white/90 backdrop-blur-sm hover:bg-white text-slate-900"
+            className="w-full bg-white/90 hover:bg-white text-gray-900 hover:text-emerald-600"
           >
             View Details
             <ArrowRight className="ml-2 h-4 w-4" />
@@ -34,10 +33,10 @@ const CaseStudies = () => {
       <CardContent className="p-6">
         <div className="space-y-4">
           <div>
-            <h3 className="text-xl font-bold text-slate-900 group-hover:text-emerald-600 transition-colors duration-300">
+            <h3 className="text-xl font-bold text-gray-900 group-hover:text-emerald-600 transition-colors duration-300">
               {project.title}
             </h3>
-            <p className="text-slate-600 mt-2">{project.summary}</p>
+            <p className="text-gray-600 mt-2">{project.summary}</p>
           </div>
 
           <div className="flex flex-wrap gap-2">
@@ -52,8 +51,8 @@ const CaseStudies = () => {
             ))}
           </div>
 
-          <div className="pt-4 border-t border-slate-200">
-            <div className="flex justify-between items-center text-sm text-slate-500">
+          <div className="pt-4 border-t border-gray-100">
+            <div className="flex justify-between items-center text-sm text-gray-500">
               <span>Performance Impact</span>
               <span className="font-bold text-emerald-600">+70%</span>
             </div>
@@ -69,7 +68,7 @@ const CaseStudies = () => {
     return (
       <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-bold text-slate-900">
+          <DialogTitle className="text-2xl font-bold text-gray-900">
             {project.title}
           </DialogTitle>
         </DialogHeader>
@@ -86,7 +85,7 @@ const CaseStudies = () => {
             <div className="absolute bottom-4 left-4 right-4">
               <div className="flex flex-wrap gap-2">
                 {project.tech.map((tech) => (
-                  <Badge key={tech} className="bg-white/90 text-slate-900">
+                  <Badge key={tech} className="bg-white/90 text-gray-900">
                     {tech}
                   </Badge>
                 ))}
@@ -96,7 +95,7 @@ const CaseStudies = () => {
 
           {/* Project Overview */}
           <div className="grid md:grid-cols-2 gap-6">
-            <Card>
+            <Card className="border-gray-100">
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2">
                   <Database className="h-5 w-5 text-emerald-600" />
@@ -104,14 +103,14 @@ const CaseStudies = () => {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-slate-600">{project.description}</p>
+                <p className="text-gray-600">{project.description}</p>
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="border-gray-100">
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2">
-                  <Code className="h-5 w-5 text-amber-600" />
+                  <Code className="h-5 w-5 text-emerald-600" />
                   <span>Tech Stack</span>
                 </CardTitle>
               </CardHeader>
@@ -120,7 +119,7 @@ const CaseStudies = () => {
                   {project.tech.map((tech) => (
                     <div key={tech} className="flex items-center space-x-2">
                       <CheckCircle className="h-4 w-4 text-emerald-500" />
-                      <span className="text-slate-700">{tech}</span>
+                      <span className="text-gray-700">{tech}</span>
                     </div>
                   ))}
                 </div>
@@ -129,7 +128,7 @@ const CaseStudies = () => {
           </div>
 
           {/* Key Features */}
-          <Card>
+          <Card className="border-gray-100">
             <CardHeader>
               <CardTitle>Key Features</CardTitle>
             </CardHeader>
@@ -138,7 +137,7 @@ const CaseStudies = () => {
                 {project.features.map((feature, index) => (
                   <div key={index} className="flex items-start space-x-3">
                     <CheckCircle className="h-5 w-5 text-emerald-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-slate-700">{feature}</span>
+                    <span className="text-gray-700">{feature}</span>
                   </div>
                 ))}
               </div>
@@ -146,16 +145,16 @@ const CaseStudies = () => {
           </Card>
 
           {/* Technical Highlights */}
-          <Card>
+          <Card className="border-gray-100">
             <CardHeader>
               <CardTitle>Technical Highlights</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-3">
                 {project.technicalHighlights.map((highlight, index) => (
-                  <div key={index} className="flex items-start space-x-3 p-3 bg-slate-50 rounded-lg">
+                  <div key={index} className="flex items-start space-x-3 p-3 bg-gray-50 rounded-lg">
                     <Code className="h-5 w-5 text-emerald-600 mt-0.5 flex-shrink-0" />
-                    <span className="text-slate-700">{highlight}</span>
+                    <span className="text-gray-700">{highlight}</span>
                   </div>
                 ))}
               </div>
@@ -163,7 +162,7 @@ const CaseStudies = () => {
           </Card>
 
           {/* Outcomes */}
-          <Card>
+          <Card className="border-gray-100">
             <CardHeader>
               <CardTitle>Outcomes & Impact</CardTitle>
             </CardHeader>
@@ -171,8 +170,8 @@ const CaseStudies = () => {
               <div className="grid md:grid-cols-2 gap-4">
                 {project.outcomes.map((outcome, index) => (
                   <div key={index} className="flex items-start space-x-3">
-                    <CheckCircle className="h-5 w-5 text-amber-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-slate-700">{outcome}</span>
+                    <CheckCircle className="h-5 w-5 text-emerald-500 mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-700">{outcome}</span>
                   </div>
                 ))}
               </div>
@@ -184,16 +183,16 @@ const CaseStudies = () => {
   };
 
   return (
-    <section id="case-studies" className="py-20 bg-slate-50">
+    <section id="case-studies" className="py-20 bg-gray-50">
       <div className="container mx-auto px-4 max-w-6xl">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-slate-900 mb-4">
-            Case <span className="bg-gradient-to-r from-emerald-600 to-amber-500 bg-clip-text text-transparent">Studies</span>
+          <h2 className="text-4xl font-bold text-gray-900 mb-4">
+            Case Studies
           </h2>
-          <p className="text-xl text-slate-600 mb-6">
+          <p className="text-xl text-gray-600 mb-6">
             Detailed look at projects that showcase my technical expertise
           </p>
-          <div className="w-24 h-1 bg-gradient-to-r from-emerald-600 to-amber-500 mx-auto rounded-full"></div>
+          <div className="w-24 h-1 bg-emerald-600 mx-auto rounded-full"></div>
         </div>
 
         {/* Project Grid */}
@@ -205,12 +204,12 @@ const CaseStudies = () => {
 
         {/* Additional Projects Preview */}
         <div className="mt-16">
-          <h3 className="text-2xl font-bold text-slate-900 mb-8 text-center">
+          <h3 className="text-2xl font-bold text-gray-900 mb-8 text-center">
             More Projects
           </h3>
           <div className="grid md:grid-cols-2 gap-6">
             {projects.map((project) => (
-              <Card key={project.id} className="group hover:shadow-lg transition-all duration-300 backdrop-blur-sm bg-white/70 border-0">
+              <Card key={project.id} className="group hover:shadow-md transition-all duration-300 bg-white border-gray-100">
                 <CardContent className="p-6">
                   <div className="flex items-start space-x-4">
                     <img
@@ -219,18 +218,18 @@ const CaseStudies = () => {
                       className="w-16 h-16 rounded-lg object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                     <div className="flex-1">
-                      <h4 className="text-lg font-semibold text-slate-900 group-hover:text-emerald-600 transition-colors duration-300">
+                      <h4 className="text-lg font-semibold text-gray-900 group-hover:text-emerald-600 transition-colors duration-300">
                         {project.title}
                       </h4>
-                      <p className="text-slate-600 text-sm mt-1">{project.description}</p>
+                      <p className="text-gray-600 text-sm mt-1">{project.description}</p>
                       <div className="flex flex-wrap gap-1 mt-2">
                         {project.tech.slice(0, 2).map((tech) => (
-                          <Badge key={tech} variant="outline" className="text-xs">
+                          <Badge key={tech} variant="outline" className="text-xs border-gray-200 text-gray-600">
                             {tech}
                           </Badge>
                         ))}
                         {project.tech.length > 2 && (
-                          <Badge variant="outline" className="text-xs">
+                          <Badge variant="outline" className="text-xs border-gray-200 text-gray-600">
                             +{project.tech.length - 2}
                           </Badge>
                         )}

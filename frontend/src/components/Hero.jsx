@@ -21,35 +21,36 @@ const Hero = () => {
   };
 
   return (
-    <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-white to-emerald-50/30 px-4">
+    <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 via-white to-gray-50 px-4">
       <div className="container mx-auto max-w-6xl">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Profile Image */}
           <div className="flex justify-center lg:justify-start order-1 lg:order-1">
             <div className="relative group">
-              {/* Decorative background */}
-              <div className="absolute -inset-4 bg-gradient-to-r from-emerald-400/20 to-amber-400/20 rounded-full blur-xl group-hover:blur-2xl transition-all duration-500"></div>
+              {/* Subtle background glow */}
+              <div className="absolute -inset-8 bg-emerald-500/5 rounded-full blur-2xl group-hover:blur-3xl transition-all duration-700"></div>
               
-              {/* Glass morphism frame */}
-              <div className="relative backdrop-blur-sm bg-white/20 p-6 rounded-full border border-white/30 shadow-2xl">
+              {/* Clean glass frame */}
+              <div className="relative backdrop-blur-sm bg-white/40 p-8 rounded-full border border-gray-200/60 shadow-2xl hover:shadow-3xl transition-all duration-500">
                 <img
                   src={hero.profileImage}
                   alt="Kiran Khatodiya"
-                  className="w-80 h-80 rounded-full object-cover shadow-lg transition-transform duration-500 group-hover:scale-105"
+                  className="w-80 h-80 rounded-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                 />
               </div>
+              
+              {/* Subtle ring accent */}
+              <div className="absolute inset-0 rounded-full border-2 border-emerald-500/10 group-hover:border-emerald-500/20 transition-all duration-500"></div>
             </div>
           </div>
 
           {/* Content */}
           <div className="text-center lg:text-left order-2 lg:order-2">
             <div className="space-y-6">
-              {/* Name with animation */}
+              {/* Name with clean styling */}
               <div className="space-y-2">
-                <h1 className="text-5xl lg:text-6xl font-bold text-slate-900 leading-tight">
-                  <span className="bg-gradient-to-r from-slate-900 to-emerald-700 bg-clip-text text-transparent">
-                    {hero.name}
-                  </span>
+                <h1 className="text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
+                  {hero.name}
                 </h1>
               </div>
 
@@ -58,16 +59,16 @@ const Hero = () => {
                 <h2 className="text-2xl lg:text-3xl font-semibold text-emerald-600">
                   {hero.title}
                 </h2>
-                <p className="text-xl text-slate-600 max-w-lg">
+                <p className="text-xl text-gray-600 max-w-lg leading-relaxed">
                   {hero.subtitle}
                 </p>
               </div>
 
-              {/* CTAs */}
+              {/* CTAs with consistent styling */}
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-6">
                 <Button
                   onClick={() => scrollToSection('case-studies')}
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3 text-lg font-medium rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 group"
+                  className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3 text-lg font-medium rounded-lg shadow-md hover:shadow-lg transition-all duration-300 group"
                 >
                   View Case Studies
                   <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform duration-300" />
@@ -76,18 +77,19 @@ const Hero = () => {
                 <Button
                   onClick={handleDownloadResume}
                   variant="outline"
-                  className="border-2 border-slate-300 hover:border-amber-400 text-slate-700 hover:text-amber-600 px-8 py-3 text-lg font-medium rounded-lg hover:shadow-lg transition-all duration-300 group backdrop-blur-sm bg-white/50"
+                  className="border-2 border-gray-300 hover:border-emerald-600 text-gray-700 hover:text-emerald-600 px-8 py-3 text-lg font-medium rounded-lg hover:shadow-md transition-all duration-300 group bg-white/80"
                 >
-                  <Download className="mr-2 h-5 w-5 group-hover:animate-bounce" />
+                  <Download className="mr-2 h-5 w-5 group-hover:animate-pulse" />
                   Download Resume
                 </Button>
               </div>
 
-              {/* Scroll indicator */}
+              {/* Clean scroll indicator */}
               <div className="pt-12 hidden lg:block">
-                <div className="flex items-center space-x-2 text-slate-500">
-                  <div className="w-6 h-px bg-gradient-to-r from-transparent to-slate-300"></div>
+                <div className="flex items-center space-x-2 text-gray-400">
+                  <div className="w-8 h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent"></div>
                   <span className="text-sm font-medium">Scroll to explore</span>
+                  <div className="w-8 h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent"></div>
                 </div>
               </div>
             </div>
