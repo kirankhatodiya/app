@@ -49,7 +49,7 @@ const Navigation = () => {
           <div className="flex-shrink-0">
             <button
               onClick={() => scrollToSection('hero')}
-              className="text-2xl font-bold bg-gradient-to-r from-slate-900 to-emerald-700 bg-clip-text text-transparent hover:from-emerald-700 hover:to-slate-900 transition-all duration-300"
+              className="text-2xl font-bold text-gray-900 hover:text-emerald-600 transition-all duration-300"
             >
               Kiran Khatodiya
             </button>
