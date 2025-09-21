@@ -91,7 +91,7 @@ const Navigation = () => {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="md:hidden absolute top-16 left-0 w-full bg-white/95 backdrop-blur-md shadow-lg border-b border-white/20">
+          <div className="md:hidden absolute top-16 left-0 w-full bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-200/20">
             <div className="px-4 py-6 space-y-4">
               {navLinks.map((link) => (
                 <button
