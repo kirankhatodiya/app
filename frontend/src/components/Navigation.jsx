@@ -82,7 +82,7 @@ const Navigation = () => {
             <Button
               variant="ghost"
               onClick={() => setIsOpen(!isOpen)}
-              className="text-slate-700 hover:text-emerald-600 p-2"
+              className="text-gray-700 hover:text-emerald-600 p-2"
             >
               {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </Button>
