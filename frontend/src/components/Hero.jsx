@@ -87,7 +87,7 @@ const Hero = () => {
                 {/* Inner shadow ring - responsive */}
                 <div className="relative rounded-full overflow-hidden ring-2 md:ring-4 ring-white/50 ring-offset-2 md:ring-offset-4 ring-offset-transparent">
                   <img
-                    src={hero.profileImage}
+                    src={heroData.profileImage}
                     alt="Kiran Khatodiya"
                     className="w-48 h-48 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full object-cover transition-all duration-500 group-hover:scale-105"
                   />
@@ -107,17 +107,17 @@ const Hero = () => {
               {/* Name with responsive sizing */}
               <div className="space-y-2">
                 <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
-                  {hero.name}
+                  {heroData.name}
                 </h1>
               </div>
 
               {/* Title - responsive */}
               <div className="space-y-3 md:space-y-4">
                 <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-semibold text-emerald-600">
-                  {hero.title}
+                  {heroData.title}
                 </h2>
                 <p className="text-base md:text-lg lg:text-xl text-gray-600 max-w-lg leading-relaxed mx-auto lg:mx-0">
-                  {hero.subtitle}
+                  {heroData.subtitle}
                 </p>
               </div>
 
