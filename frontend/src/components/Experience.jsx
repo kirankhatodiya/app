@@ -98,7 +98,7 @@ const Experience = () => {
         <div className="mt-16 grid md:grid-cols-4 gap-6">
           <Card className="text-center bg-gray-50/50 border-gray-100 hover:shadow-md transition-all duration-300 group">
             <CardContent className="p-6">
-              <div className="text-3xl font-bold text-emerald-600 mb-2 group-hover:scale-110 transition-transform duration-300">2+</div>
+              <div className="text-3xl font-bold text-emerald-600 mb-2 group-hover:scale-110 transition-transform duration-300">1+</div>
               <div className="text-gray-700 font-medium">Years Experience</div>
             </CardContent>
           </Card>
