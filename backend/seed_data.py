@@ -2,6 +2,12 @@ from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import asyncio
 from datetime import datetime
+from pathlib import Path
+from dotenv import load_dotenv
+
+# Load environment variables
+ROOT_DIR = Path(__file__).parent
+load_dotenv(ROOT_DIR / '.env')
 
 async def seed_portfolio_data():
     """Seed the database with initial portfolio data"""
