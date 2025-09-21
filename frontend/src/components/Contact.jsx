@@ -147,7 +147,7 @@ const Contact = () => {
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
                     <span className="text-slate-600">Response Time</span>
-                    <span className="text-emerald-600 font-semibold">< 24 hours</span>
+                    <span className="text-emerald-600 font-semibold">&lt; 24 hours</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-slate-600">Project Success Rate</span>
