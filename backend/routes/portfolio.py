@@ -2,11 +2,11 @@ from fastapi import APIRouter, HTTPException, Depends
 from motor.motor_asyncio import AsyncIOMotorDatabase
 from typing import List
 import os
-from ..models.portfolio import (
+from models.portfolio import (
     Portfolio, Skills, Experience, CaseStudy, Project, 
     ContactMessage, ContactMessageCreate
 )
-from ..database import get_database
+from database import get_database
 
 router = APIRouter()
 
