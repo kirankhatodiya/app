@@ -97,7 +97,7 @@ const Navigation = () => {
                 <button
                   key={link.target}
                   onClick={() => scrollToSection(link.target)}
-                  className="block text-slate-700 hover:text-emerald-600 font-medium transition-colors duration-300 w-full text-left py-2"
+                  className="block text-gray-700 hover:text-emerald-600 font-medium transition-colors duration-300 w-full text-left py-2"
                 >
                   {link.label}
                 </button>
