@@ -113,7 +113,7 @@ const About = () => {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-500">Experience</span>
-                    <span className="text-gray-900 font-medium">2+ years</span>
+                    <span className="text-gray-900 font-medium">1+ years</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-500">Location</span>
